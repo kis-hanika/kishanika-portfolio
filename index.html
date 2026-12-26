@@ -1,445 +1,127 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kishanika Raveendran's personal portfolio in Data Science, Artificial Intelligence and Machine Learning.">
-  <title>Kishanika | Portfolio</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    :root {
-      --bg: #100b1d;
-      --surface: #1c1430;
-      --purple: #a855f7;
-      --pink: #e879f9;
-      --text: #f8f5ff;
-      --muted: #c4b5d8;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(16, 11, 29, 0.95);
-      border-bottom: 1px solid #35234b;
-      padding: 16px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-      color: var(--pink);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    nav a {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    nav a:hover {
-      color: var(--pink);
-    }
-
-    .hero {
-      min-height: 80vh;
-      padding: 100px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(circle at 80% 20%, #512080 0, transparent 35%),
-        linear-gradient(135deg, #100b1d, #24103b);
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .hero-tag {
-      color: var(--pink);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 66px);
-      line-height: 1.15;
-      margin: 18px 0;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #c084fc, #f0abfc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 650px;
-      font-size: 17px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 12px 23px;
-      border-radius: 30px;
-      background: linear-gradient(90deg, #9333ea, #d946ef);
-      color: white;
-      font-weight: bold;
-    }
-
-    .button:hover {
-      opacity: 0.85;
-    }
-
-    section {
-      padding: 75px 8%;
-    }
-
-    .section-title {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    .section-intro {
-      color: var(--muted);
-      margin-bottom: 30px;
-    }
-
-    .accent {
-      color: var(--pink);
-    }
-
-    .about-box,
-    .card {
-      background: var(--surface);
-      border: 1px solid #39264f;
-      border-radius: 16px;
-      padding: 25px;
-    }
-
-    .about-box p {
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .card h3 {
-      color: var(--pink);
-      margin-bottom: 10px;
-    }
-
-    .card p,
-    .card li {
-      color: var(--muted);
-    }
-
-    .card ul {
-      padding-left: 20px;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .skill {
-      background: #2c1b43;
-      border: 1px solid #70439a;
-      color: #f3d9ff;
-      padding: 9px 16px;
-      border-radius: 25px;
-      font-size: 14px;
-    }
-
-    .course-number {
-      color: var(--pink);
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .project-note {
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 20px;
-    }
-
-    .contact-links a {
-      color: var(--pink);
-      border-bottom: 1px solid var(--pink);
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #0a0712;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 14px 5%;
-      }
-
-      nav {
-        gap: 11px;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      section {
-        padding: 55px 6%;
-      }
-
-      .hero {
-        padding: 75px 6%;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <header>
-    <a class="logo" href="#home">Kishanika.</a>
-
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="hero-tag">Welcome to my portfolio</div>
-        <h1>Hello, I'm <span class="gradient-text">Kishanika Raveendran</span></h1>
-        <p>
-          BSc (Hons) Data Science Student |
-          Aspiring AI and Machine Learning Engineer
-        </p>
-        <a class="button" href="#about">Discover More</a>
-      </div>
-    </section>
-
-    <section id="about">
-      <h2 class="section-title">About <span class="accent">Me</span></h2>
-      <p class="section-intro">A little introduction about me.</p>
-
-      <div class="about-box">
-        <p>
-          I am a Data Science undergraduate at London Metropolitan University
-          through ESOFT Metro Campus. I have completed a Higher National
-          Diploma in Software Engineering at ESOFT UNI.
-        </p>
-        <br>
-        <p>
-          I am interested in Artificial Intelligence, Machine Learning and
-          Data Science. I enjoy learning about technology, programming and
-          how data can be used to solve real-world problems.
-        </p>
-        <br>
-        <p>
-          My goal is to develop my technical knowledge, gain practical
-          experience and build a career as an AI and Machine Learning Engineer.
-        </p>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2 class="section-title">My <span class="accent">Education</span></h2>
-      <p class="section-intro">My academic background.</p>
-
-      <div class="grid">
-        <div class="card">
-          <h3>BSc (Hons) in Data Science</h3>
-          <p>London Metropolitan University</p>
-          <p>Through ESOFT Metro Campus</p>
-          <p>Currently studying</p>
-        </div>
-
-        <div class="card">
-          <h3>Higher National Diploma</h3>
-          <p>Software Engineering</p>
-          <p>ESOFT UNI</p>
-          <p>Completed – February 2026</p>
-        </div>
-
-        <div class="card">
-          <h3>Diploma in Information Technology</h3>
-          <p>ESOFT UNI</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <h2 class="section-title">Technical <span class="accent">Skills</span></h2>
-      <p class="section-intro">Technologies and areas I have studied.</p>
-
-      <div class="skills">
-        <span class="skill">Java</span>
-        <span class="skill">Python</span>
-        <span class="skill">React</span>
-        <span class="skill">SQL</span>
-        <span class="skill">HTML</span>
-        <span class="skill">CSS</span>
-        <span class="skill">JavaScript</span>
-        <span class="skill">Git</span>
-        <span class="skill">GitHub</span>
-        <span class="skill">API Integration</span>
-        <span class="skill">Testing / QA</span>
-        <span class="skill">Machine Learning</span>
-        <span class="skill">Data Analysis</span>
-      </div>
-    </section>
-
-    <section id="certificates">
-      <h2 class="section-title">My <span class="accent">Certifications</span></h2>
-      <p class="section-intro">
-        Professional development courses completed through IBM SkillsBuild in 2026.
-      </p>
-
-      <div class="grid">
-        <div class="card">
-          <span class="course-number">01 · 20 HOURS</span>
-          <h3>Artificial Intelligence Fundamentals</h3>
-          <p>IBM SkillsBuild</p>
-        </div>
-
-        <div class="card">
-          <span class="course-number">02 · 4 HOURS</span>
-          <h3>Build An AI Agent</h3>
-          <p>IBM SkillsBuild</p>
-        </div>
-
-        <div class="card">
-          <span class="course-number">03 · 3 HOURS</span>
-          <h3>Data Analytics for Machine Learning</h3>
-          <p>IBM SkillsBuild</p>
-        </div>
-
-        <div class="card">
-          <span class="course-number">04 · 7 HOURS</span>
-          <h3>Data Fundamentals</h3>
-          <p>IBM SkillsBuild</p>
-        </div>
-
-        <div class="card">
-          <span class="course-number">05 · 3 HOURS</span>
-          <h3>Exploring Machine Learning Methods, Algorithms, and Tools</h3>
-          <p>IBM SkillsBuild</p>
-        </div>
-
-        <div class="card">
-          <span class="course-number">06 · 4 HOURS</span>
-          <h3>Getting Started with Generative AI</h3>
-          <p>IBM SkillsBuild</p>
-        </div>
-
-        <div class="card">
-          <span class="course-number">07 · 20 HOURS</span>
-          <h3>Machine Learning for Data Science Projects</h3>
-          <p>IBM SkillsBuild</p>
-        </div>
-      </div>
-
-      <p class="project-note" style="margin-top:18px;">
-        Certificates can be added here as links or images after uploading them
-        to this repository.
-      </p>
-    </section>
-
-    <section id="projects">
-      <h2 class="section-title">My <span class="accent">Projects</span></h2>
-      <p class="section-intro">
-        Academic and personal projects will be showcased here.
-      </p>
-
-      <div class="about-box">
-        <p>
-          I plan to add my university assignments, programming projects,
-          data analysis work and future Machine Learning projects to this
-          section as I complete them.
-        </p>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
-      <p class="section-intro">
-        Connect with me through my professional profiles.
-      </p>
-
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-
-        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>© 2026 Kishanika Raveendran. Personal Portfolio.</p>
-  </footer>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kishanika Raveendran: Data Science undergraduate, aspiring AI and Machine Learning Engineer.">
+<title>Kishanika Raveendran | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071a2b;--panel:#0e2a42;--line:#1d4563;--text:#eefaff;--muted:#a9c6d8;--lilac:#5eead4;--plum:#ff8a7a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Manrope,Arial,sans-serif}
+a{color:var(--lilac)} a:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1}
+.w{max-width:1080px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:14px;font-size:14px}
+nav a{text-decoration:none} nav b{margin-right:auto;font-size:17px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;padding-top:64px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(44px,7.5vw,84px)}
+.hero div{align-self:center;padding-bottom:56px}
+.hero p{color:var(--muted);margin:20px 0 28px;max-width:34em;font-size:18px}
+.hero img{width:100%;max-width:360px;aspect-ratio:1;object-fit:cover;object-position:top;justify-self:center;align-self:center;display:block;background:#fff;border-radius:50%;border:6px solid var(--bg);box-shadow:0 0 0 4px var(--lilac),22px 22px 0 4px var(--plum);margin-bottom:56px}
+.btn{display:inline-block;padding:11px 22px;margin:0 8px 8px 0;border:1px solid var(--lilac);border-radius:6px;text-decoration:none;font-weight:700}
+.fill{background:var(--lilac);color:var(--bg)}
+section{padding-block:64px 0} h2{font-size:36px;margin-bottom:26px}
+.about{max-width:44em;color:var(--muted);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+article{background:var(--panel);border-radius:10px;padding:24px}
+article h3{line-height:1.35;margin-bottom:8px} article p{color:var(--muted)}
+article .tech{color:var(--lilac);font-size:13px;margin-top:12px}
+.row{display:grid;grid-template-columns:220px 1fr;gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.row span{color:var(--muted)}
+details{margin-top:18px} summary{cursor:pointer;color:var(--lilac);font-weight:700;margin-bottom:16px}
+footer{margin-top:72px;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:0;padding-top:36px}.hero div{padding-bottom:32px}.hero img{max-width:270px}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero{position:relative;isolation:isolate}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.ph{position:relative;width:min(100%,370px);justify-self:center;align-self:center;margin-bottom:56px;padding:12px;animation:float 6s ease-in-out infinite}
+.ph::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--lilac),var(--plum),#5ab8ff,var(--lilac));animation:spin 7s linear infinite}
+.hero .ph img{position:relative;width:100%;max-width:none;margin:0;box-shadow:none;border:5px solid var(--bg)}
+.hero h1{background:linear-gradient(90deg,var(--text),var(--lilac),var(--plum),var(--text));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);padding:14px 0;white-space:nowrap;color:var(--lilac);font-weight:700}
+.ticker div{display:inline-block;animation:slide 28s linear infinite}
+.ticker span{margin-right:44px}
+article,.btn{transition:transform .3s,border-color .3s,box-shadow .3s}
+article{border:1px solid var(--line)}
+article:hover{transform:translateY(-7px);border-color:var(--lilac);box-shadow:0 14px 34px #5eead426}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #5eead440}
+.js .rv{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s,transform .3s,box-shadow .3s}
+.js .rv.in{opacity:1;translate:0 0}
+@keyframes spin{to{rotate:360deg}}
+@keyframes float{50%{translate:0 -14px}}
+@keyframes flow{to{background-position:-300% 0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:720px){.ph{width:min(100%,290px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.cert{padding:14px}.cert h3{font-size:16px;margin-top:12px}
+.cert button,#big button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cert img,#big img{display:block;width:100%;border-radius:6px}
+#big{margin:auto;width:min(94vw,1000px);border:0;background:none}#big button{cursor:zoom-out}
+#big::backdrop{background:#020b14e6}
+main{min-height:80vh}
+.tabs main>[hidden]{display:none}
+.tabs main>section,.tabs .hero{animation:enter .5s ease both}
+nav a[aria-current]{color:var(--plum);border-bottom:2px solid var(--plum)}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:56px;text-align:center}
+.nums a{text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:18px 8px}
+.nums b{display:block;font:500 46px/1.1 Fraunces,Georgia,serif;color:var(--lilac)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+h2.gap{margin-top:56px}
+</style></head><body>
+<header><nav class="w"><b><a href="#home">Kishanika</a></b><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="w hero"><canvas id="net" aria-hidden="true"></canvas><div><h1>Kishanika Raveendran</h1>
+<p>Data Science undergraduate and software developer, working towards a career as an AI and Machine Learning Engineer.</p>
+<a class="btn fill" href="#projects">See my projects</a><a class="btn" download="Kishanika_Raveendran_CV.pdf" href="Kishanika_CV.pdf">Download CV</a><a class="btn" href="https://www.linkedin.com/in/kishanika-raveendran-971440450" target="_blank" rel="noopener">LinkedIn</a></div>
+<figure class="ph"><img src="images/photo.jpg" alt="Portrait of Kishanika Raveendran"></figure></div>
+<div class="ticker" aria-hidden="true"><div><span>Machine learning</span><span>Python</span><span>Data analytics</span><span>AI agents</span><span>Java</span><span>React</span><span>Generative AI</span><span>Big data</span><span>Machine learning</span><span>Python</span><span>Data analytics</span><span>AI agents</span><span>Java</span><span>React</span><span>Generative AI</span><span>Big data</span><span>Machine learning</span><span>Python</span><span>Data analytics</span><span>AI agents</span><span>Java</span><span>React</span><span>Generative AI</span><span>Big data</span><span>Machine learning</span><span>Python</span><span>Data analytics</span><span>AI agents</span><span>Java</span><span>React</span><span>Generative AI</span><span>Big data</span></div></div>
+<section class="w" id="about"><h2>About me</h2><p class="about">I’m studying BSc (Hons) Data Science at London Metropolitan University through ESOFT UNI, after completing an HND in Software Engineering. I enjoy building software and using data to solve real problems.</p></section>
+<section class="w" id="experience"><h2>Experience</h2><article><h3>QA and software developer intern, SGIC</h3><p>Worked on a Defect Tracking System as both tester and developer: ran QA testing, verified reported issues, built features and integrated APIs.</p><p class="tech">Aug – Dec 2026. Java, Spring Boot, React, PostgreSQL</p></article></section>
+<section class="w" id="projects"><h2>Projects</h2><div class="grid"><article><h3>Unauthorised access detection system</h3><p>Final year project, in development: detects unauthorised access using face recognition.</p><p class="tech">Python, Flask, face recognition, MySQL</p></article><article><h3>Heart disease prediction</h3><p>Group project on the Cleveland dataset. I built the neural network and evaluated models with F1-score and ROC-AUC.</p><p class="tech">Python, machine learning, neural networks</p></article><article><h3>Big data processing and visualisation</h3><p>Cleaned and queried online retail data, designed a conceptual streaming pipeline and compared visualisation tools.</p><p class="tech">PySpark, R, D3.js, Tableau</p></article><article><h3>Community sports booking system</h3><p>Registration, facility search, booking and reviews, with database design and testing.</p><p class="tech">C#, SQL Server</p></article></div>
+<details><summary>Show 8 more academic projects</summary><div class="grid"><article><h3>Velvet Vogue online store</h3><p>Clothing store with filters, cart, checkout and an admin dashboard.</p><p class="tech">PHP, JavaScript, MySQL</p></article><article><h3>Doctor channelling and home-visit routing</h3><p>Appointment booking, automatic waitlists and shortest-path visit routing.</p><p class="tech">Java, data structures</p></article><article><h3>Dream Book Shop data analysis</h3><p>Command-line analytics for British National Bibliography data, with unit tests.</p><p class="tech">OOP, SOLID</p></article><article><h3>Leave management system</h3><p>Desktop app with role-based access for admins and employees.</p><p class="tech">C#, SQL Server</p></article><article><h3>E-Space operations management</h3><p>Multi-module desktop system with reports and user authorisation.</p><p class="tech">C#, SQL Server</p></article><article><h3>Eco-tourism platform design</h3><p>Discovery and itinerary planning experience shaped by user surveys.</p><p class="tech">UI/UX, prototyping</p></article><article><h3>Cyber security research</h3><p>Evaluated emerging security technologies with ethical and privacy frameworks.</p><p class="tech">Computing research</p></article><article><h3>Agile project management case study</h3><p>Studied Spotify’s agile model and the challenges of privacy by design.</p><p class="tech">Research</p></article></div></details></section>
+<section class="w" id="skills"><h2>Skills</h2><div class="row"><b>Programming</b><span>Java, Spring Boot, Python, C#, PHP, JavaScript, React, HTML, CSS</span></div><div class="row"><b>AI and data</b><span>Machine learning, data analytics, predictive modelling, generative AI, AI agents, PySpark, R, D3.js, Tableau</span></div><div class="row"><b>APIs and databases</b><span>REST APIs, MySQL, SQL Server, PostgreSQL, database design, UI/UX</span></div><div class="row"><b>Engineering and QA</b><span>Data structures, OOP, SOLID, design patterns, SDLC, testing, Git, GitHub</span></div></section>
+<section class="w" id="education"><h2>Education</h2><div class="row"><span>Feb 2026 – Feb 2027</span><div><b>BSc (Hons) Data Science</b><br><span>London Metropolitan University, via ESOFT UNI</span></div></div><div class="row"><span>2024 – 2026</span><div><b>HND in Computing (Software Engineering)</b><br><span>ESOFT UNI</span></div></div><div class="row"><span>2024</span><div><b>Level 3 Diploma in IT</b><br><span>ESOFT UNI</span></div></div></section>
+<section class="w" id="certificates"><h2>IBM SkillsBuild certificates</h2><div class="certs"><article class="cert"><button type="button" aria-label="View certificate: Enterprise Data Science in Practice"><img src="images/certificate-2.jpg" alt="Enterprise Data Science in Practice certificate"></button><h3>Enterprise Data Science in Practice</h3><p class="tech">18 Nov 2026, 10 hrs</p></article><article class="cert"><button type="button" aria-label="View certificate: Machine Learning for Data Science Projects"><img src="images/certificate-3.jpg" alt="Machine Learning for Data Science Projects certificate"></button><h3>Machine Learning for Data Science Projects</h3><p class="tech">17 Nov 2026</p></article><article class="cert"><button type="button" aria-label="View certificate: Artificial Intelligence Fundamentals"><img src="images/certificate-4.jpg" alt="Artificial Intelligence Fundamentals certificate"></button><h3>Artificial Intelligence Fundamentals</h3><p class="tech">16 Nov 2026</p></article><article class="cert"><button type="button" aria-label="View certificate: Intelligent by Design: Build an AI Agent"><img src="images/certificate-5.jpg" alt="Intelligent by Design: Build an AI Agent certificate"></button><h3>Intelligent by Design: Build an AI Agent</h3><p class="tech">16 Nov 2026, 3 hrs 30 mins</p></article><article class="cert"><button type="button" aria-label="View certificate: Getting Started with Generative AI"><img src="images/certificate-6.jpg" alt="Getting Started with Generative AI certificate"></button><h3>Getting Started with Generative AI</h3><p class="tech">17 Nov 2026</p></article><article class="cert"><button type="button" aria-label="View certificate: Data Fundamentals"><img src="images/certificate-7.jpg" alt="Data Fundamentals certificate"></button><h3>Data Fundamentals</h3><p class="tech">17 Nov 2026</p></article><article class="cert"><button type="button" aria-label="View certificate: Data Exploration and Preprocessing for Machine Learning"><img src="images/certificate-8.jpg" alt="Data Exploration and Preprocessing for Machine Learning certificate"></button><h3>Data Exploration and Preprocessing for Machine Learning</h3><p class="tech">17 Nov 2026, 3 hrs 15 mins</p></article><article class="cert"><button type="button" aria-label="View certificate: Exploring Machine Learning Methods, Algorithms, and Tools"><img src="images/certificate-9.jpg" alt="Exploring Machine Learning Methods, Algorithms, and Tools certificate"></button><h3>Exploring Machine Learning Methods, Algorithms, and Tools</h3><p class="tech">17 Nov 2026, 3 hrs</p></article></div></section>
+<section class="w more"><div class="nums"><a href="#projects"><b>12</b><span>Academic projects</span></a><a href="#certificates"><b>8</b><span>IBM certificates</span></a><a href="#experience"><b>1</b><span>Software internship</span></a></div><h2>What I do</h2><div class="trio"><article><h3>Machine learning and data</h3><p>Building and evaluating models, and exploring data with Python, PySpark and visualisation tools.</p><p class="tech"><a href="#skills">See my skills</a></p></article><article><h3>Software development</h3><p>Web and desktop applications with Java, React, C# and SQL databases.</p><p class="tech"><a href="#projects">See my projects</a></p></article><article><h3>QA and testing</h3><p>Testing and verifying a live Defect Tracking System during my SGIC internship.</p><p class="tech"><a href="#experience">See my experience</a></p></article></div><h2 class="gap">Right now</h2><div class="grid"><article><h3>Studying</h3><p>BSc (Hons) Data Science, London Metropolitan University via ESOFT UNI.</p><p class="tech"><a href="#education">See my education</a></p></article><article><h3>Building</h3><p>An unauthorised access detection system using face recognition, for my final year project.</p><p class="tech"><a href="#projects">View projects</a></p></article></div><h2 class="gap">Let’s connect</h2><a class="btn fill" href="#contact">Get in touch</a></section>
+<dialog id="big" aria-label="Certificate"><form method="dialog"><button aria-label="Close"><img alt=""></button></form></dialog>
+<section class="w" id="contact"><h2>Get in touch</h2><a class="btn fill" href="mailto:kishanikaraveendran@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/kishanika-raveendran-971440450" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="tel:+94725881906">+94 72 588 1906</a><a class="btn" download="Kishanika_Raveendran_CV.pdf" href="Kishanika_CV.pdf">Download CV</a></section>
+</main><footer><div class="w">© 2026 Kishanika Raveendran</div></footer>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('js');
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}));
+ document.querySelectorAll('h2,article,.row,.about').forEach(el=>{el.classList.add('rv');o.observe(el)});
+}
+const c=document.getElementById('net'),x=c.getContext('2d');
+let W,H,P=[];
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+ P=Array.from({length:Math.min(70,W/14|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()*.6-.3,v:Math.random()*.6-.3}))}
+function draw(){x.clearRect(0,0,W,H);
+ P.forEach((a,i)=>{a.x+=a.u;a.y+=a.v;if(a.x<0||a.x>W)a.u*=-1;if(a.y<0||a.y>H)a.v*=-1;
+  x.fillStyle='#5eead4';x.beginPath();x.arc(a.x,a.y,2,0,7);x.fill();
+  for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(d<120){x.strokeStyle=`rgba(94,234,212,${(1-d/120)*.5})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}});
+ if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();if(still)draw()});size();draw();
+</script><script>
+const big=document.getElementById('big');
+document.querySelectorAll('.cert button').forEach(b=>b.onclick=()=>{const i=b.firstChild,v=big.querySelector('img');v.src=i.src;v.alt=i.alt;big.showModal()});
+</script><script>
+document.documentElement.classList.add('tabs');
+const parts=[...document.querySelectorAll('main>*')].filter(e=>e.tagName!=='DIALOG');
+function show(){
+ let id=location.hash.slice(1);
+ if(!parts.some(e=>e.id===id))id='home';
+ parts.forEach(e=>e.hidden=id==='home'?!e.matches('.hero,.ticker,.more'):e.id!==id);
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+id&&!a.closest('b')));
+ if(id==='home'){size();if(still)draw()}
+ scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',show);show();
+</script></body></html>
